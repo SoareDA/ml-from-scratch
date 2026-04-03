@@ -1,34 +1,29 @@
-# Linear Model Regularization 🧠
+🏗️ Regularization Models (from scratch)
+In this module, I implemented and compared three fundamental regularization techniques using NumPy. To evaluate their performance, I tested them on the California Housing dataset with consistent hyperparameters (alpha=0.1, lr=0.01, epochs=1000).
+•	📊 Performance & Results 
+•	Lasso (L1) Regression
+    o	R² Score: 0.4937
+    o	Best for: High-dimensional data with many irrelevant "noise" features.
+•	Ridge (L2) Regression
+    o	R² Score: 0.6062
+    o	Best for: Datasets where most features contribute to the target. It performed best here because it keeps all variables in the model, merely shrinking their influence to handle correlation.
+•	Elastic Net Regression
+    o	R² Score: 0.5222
+    o	Best for: Large-scale data with complex, grouped correlations. It offers a balanced trade-off between keeping information and simplifying the model.
 
-This folder contains "from scratch" implementations of **Ridge** and **Lasso** regression using **NumPy**. These techniques are essential for controlling model complexity and improving how a model performs on new, unseen data.
+🔍 Critical Insights: When to use each? 
+1. Lasso Regression (L1)
+  Best used when you have dozens or hundreds of features and want the model to automatically pick the most important ones.
 
-## 🎯 The Goal: Balancing Bias and Variance
+2. Ridge Regression (L2) 
+  Ideal when you have a small number of features (like 4-10) and you suspect all of them are important. Ridge prevents the model from becoming unstable due to collinearity but never eliminates a variable. In my tests, Ridge achieved the highest score because the California Housing features all carry significant predictive power.
 
-Standard Linear Regression often suffers from **Overfitting (High Variance)**. This happens when the model is too flexible and learns the "noise" in your training data instead of the actual patterns. Regularization helps us fix this:
+3. Elastic Net
+  The professional choice for Big Data. It is specifically designed for situations where features are highly correlated in groups. It provides the stability of Ridge while maintaining the sparsity (simplicity) of Lasso, making it more reliable than Lasso when you have more features than observations ($n > m$).
 
-* **Overfitting (High Variance):** The model is too complex, leading to great results on training data but poor results on test data.
-* **Underfitting (High Bias):** The model is too simple (like a flat line) and misses the main trends.
+🧠 Mathematical Implementation
+The core difference lies in the Gradient Descent update logic:
+•	Lasso uses np.sign(weights), providing a constant force that can push weights to exactly zero.
+•	Ridge uses a gradient proportional to the weight value, shrinking them significantly but keeping them non-zero.
+•	Elastic Net combines both, controlled by the l1_ratio parameter.
 
-By using an alpha parameter, we find the "Sweet Spot" where the model is simple enough to generalize well, but complex enough to be accurate.
-
----
-
-## 🏗️ Implementations
-
-### 1. Ridge Regression (L2)
-Ridge focuses on keeping all your features but reducing their influence.
-* **How it works:** It shrinks the coefficients of your variables so they don't become too large or unstable.
-* **Bias vs. Variance:** It significantly reduces **Variance** by making the model less sensitive to small changes in the data.
-* **When to use it:** When you have many features and you think most of them contribute at least a little bit to the final prediction.
-
-### 2. Lasso Regression (L1)
-Lasso is more aggressive and can actually "turn off" features.
-* **How it works:** It performs **Feature Selection**. It forces the coefficients of less important variables to be exactly zero.
-* **Bias vs. Variance:** It simplifies the model by removing noise. This makes the model easier to interpret because it tells you exactly which variables matter.
-* **When to use it:** When you suspect that only a few of your features are truly important and you want a clean, simple model.
-
----
-
-## 🛠️ Requirements
-- **NumPy**: For core mathematical operations and matrix algebra.
-- **Scikit-Learn**: Used only for loading the *California Housing* dataset and benchmarking the "from scratch" results.
